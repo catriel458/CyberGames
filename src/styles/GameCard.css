@@ -1,0 +1,321 @@
+/* src/styles/GameCard.css */
+.game-card {
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+    border: 2px solid transparent;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    /* backdrop-filter: blur(10px); */
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 0, 128, 0.1) 50%,
+            transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border: 2px solid var(--cyber-pink);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(255, 0, 128, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.game-card:hover::before {
+    opacity: 1;
+}
+
+.game-card:active {
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Imagen del juego */
+.game-card-image-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.game-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    filter: brightness(0.8) contrast(1.1);
+}
+
+.game-card:hover .game-card-image {
+    transform: scale(1.1);
+    filter: brightness(1) contrast(1.2);
+}
+
+.game-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.2) 0%,
+            transparent 30%,
+            transparent 70%,
+            rgba(0, 0, 0, 0.8) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 15px;
+}
+
+.game-card-rating {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid currentColor;
+    /* backdrop-filter: blur(5px); */
+    text-shadow: 0 0 10px currentColor;
+}
+
+.game-card-year {
+    background: rgba(0, 255, 255, 0.2);
+    color: var(--cyber-blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    border: 1px solid var(--cyber-blue);
+    /* backdrop-filter: blur(5px); */
+    text-shadow: 0 0 5px var(--cyber-blue);
+}
+
+/* Contenido de la tarjeta */
+.game-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.game-card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cyber-blue);
+    margin: 0;
+    line-height: 1.3;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.game-card:hover .game-card-title {
+    color: var(--cyber-pink);
+    text-shadow: 0 0 15px rgba(255, 0, 128, 0.7);
+}
+
+/* Géneros */
+.game-card-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.genre-tag {
+    background: linear-gradient(45deg, var(--cyber-purple), var(--cyber-pink));
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Plataformas */
+.game-card-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.platform-tag {
+    background: rgba(0, 255, 65, 0.2);
+    color: var(--cyber-green);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    border: 1px solid var(--cyber-green);
+    opacity: 0.8;
+}
+
+.platform-tag.more {
+    background: rgba(138, 43, 226, 0.3);
+    color: var(--cyber-purple);
+    border-color: var(--cyber-purple);
+    font-weight: 700;
+}
+
+/* Metacritic */
+.game-card-metacritic {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metacritic-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.metacritic-score {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    text-shadow: 0 0 8px currentColor;
+}
+
+/* Footer */
+.game-card-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.click-hint {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-style: italic;
+}
+
+.game-card:hover .click-hint {
+    opacity: 1;
+    color: var(--cyber-pink);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-card-image-container {
+        height: 150px;
+    }
+
+    .game-card-content {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .game-card-title {
+        font-size: 16px;
+    }
+
+    .game-card-overlay {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-card-image-container {
+        height: 120px;
+    }
+
+    .game-card-content {
+        padding: 12px;
+    }
+
+    .game-card-title {
+        font-size: 14px;
+    }
+}
+
+/* Botón de favoritos */
+.favorite-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  z-index: 6; /* Mayor z-index que el overlay */
+}
+
+.favorite-btn:hover {
+  background: rgba(255, 0, 128, 0.3);
+  border-color: var(--cyber-pink);
+  color: var(--cyber-pink);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+}
+
+.favorite-btn.active {
+  background: var(--cyber-pink);
+  border-color: var(--cyber-pink);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+}
+
+.favorite-btn.active:hover {
+  background: #ff3399;
+  transform: scale(1.15);
+}
+
+/* Ajustar el overlay para dejar espacio al botón */
+.game-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 55px; /* Dejar espacio para el botón de favoritos */
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px;
+}
