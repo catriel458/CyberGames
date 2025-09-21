@@ -1,70 +1,174 @@
-# Getting Started with Create React App
+# CyberGames 🎮
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Tu portal a la matriz de videojuegos**
 
-## Available Scripts
+CyberGames es una aplicación web moderna para explorar y descubrir videojuegos, construida con React y diseñada con una estética cyberpunk futurista. Permite a los usuarios buscar, filtrar y gestionar sus juegos favoritos con una interfaz intuitiva y visualmente atractiva.
 
-In the project directory, you can run:
+## 🌐 Demo en Vivo
 
-### `npm start`
+🚀 **[Ver CyberGames en acción](https://cyber-games-ten.vercel.app/)**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ✨ Características Principales
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🔍 Búsqueda Inteligente
+- **Búsqueda en tiempo real** con resultados optimizados
+- **Filtrado inteligente** para búsquedas de múltiples palabras
+- **Ordenamiento por relevancia** basado en coincidencias exactas y rating
 
-### `npm test`
+### 🎯 Sistema de Filtros Avanzados
+- Filtros por género, plataforma, año de lanzamiento
+- Panel de filtros deslizable y responsive
+- Combinación de búsqueda y filtros
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### ❤️ Gestión de Favoritos
+- **Favoritos persistentes** guardados en localStorage
+- Contador de favoritos en tiempo real
+- Vista dedicada para juegos favoritos
+- Función para limpiar todos los favoritos
 
-### `npm run build`
+### 🎨 Interfaz Cyberpunk
+- **Diseño futurista** con efectos de neón y glow
+- **Animaciones fluidas** y transiciones suaves
+- **Responsive design** optimizado para todos los dispositivos
+- **Skeletons de carga** para mejor UX
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 📄 Paginación Inteligente
+- Navegación por páginas con controles intuitivos
+- Indicadores visuales de página actual
+- Scroll automático al cambiar de página
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 🎮 Detalles de Juegos
+- **Modal detallado** con información completa
+- Screenshots, descripción, géneros y plataformas
+- Rating y fecha de lanzamiento
+- Enlaces a tiendas oficiales
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠️ Tecnologías Utilizadas
 
-### `npm run eject`
+### Frontend
+- **React 18** - Biblioteca principal
+- **JavaScript ES6+** - Lenguaje de programación
+- **CSS3** - Estilos con efectos cyberpunk
+- **CSS Grid/Flexbox** - Layout responsive
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### APIs y Servicios
+- **RAWG API** - Base de datos de videojuegos
+- **Vercel** - Deployment y hosting
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Herramientas de Desarrollo
+- **Create React App** - Configuración base
+- **ESLint** - Linting de código
+- **Git** - Control de versiones
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🚀 Instalación y Configuración
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Prerrequisitos
+- Node.js (versión 14 o superior)
+- npm o yarn
+- API Key de RAWG (opcional, incluye una de desarrollo)
 
-## Learn More
+### Pasos de Instalación
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. **Clonar el repositorio**
+```bash
+git clone https://github.com/tu-usuario/cyber-games.git
+cd cyber-games
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. **Instalar dependencias**
+```bash
+npm install
+```
 
-### Code Splitting
+3. **Configurar variables de entorno** (opcional)
+```bash
+# Crear archivo .env en la raíz del proyecto
+echo "REACT_APP_RAWG_API_KEY=tu_api_key_aqui" > .env
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. **Ejecutar en modo desarrollo**
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+5. **Abrir en el navegador**
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📁 Estructura del Proyecto
 
-### Making a Progressive Web App
+```
+cyber-games/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+├── src/
+│   ├── components/          # Componentes React
+│   │   ├── GameCard.js     # Tarjeta de juego
+│   │   ├── GameDetail.js   # Modal de detalles
+│   │   ├── SearchBar.js    # Barra de búsqueda
+│   │   ├── FilterPanel.js  # Panel de filtros
+│   │   └── LoadingSpinner.js # Componentes de carga
+│   ├── services/           # Servicios de API
+│   │   └── gameService.js  # Integración con RAWG API
+│   ├── hooks/              # Custom hooks
+│   │   └── useFavorites.js # Gestión de favoritos
+│   ├── styles/             # Archivos CSS
+│   │   ├── App.css        # Estilos principales
+│   │   └── cyberpunk.css  # Tema cyberpunk
+│   ├── App.js             # Componente principal
+│   └── index.js           # Punto de entrada
+├── package.json
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🎮 Funcionalidades Detalladas
 
-### Advanced Configuration
+### Búsqueda Avanzada
+- Búsqueda por nombre del juego
+- Filtrado inteligente para frases múltiples
+- Priorización por coincidencia exacta y rating
+- Límite de 40 resultados por búsqueda para mejor rendimiento
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Sistema de Favoritos
+```javascript
+// Funciones principales
+- toggleFavorite(game)     // Agregar/quitar favorito
+- isFavorite(gameId)       // Verificar si es favorito
+- clearAllFavorites()      // Limpiar todos los favoritos
+- favoritesCount           // Contador de favoritos
+```
 
-### Deployment
+### Filtros Disponibles
+- **Géneros**: Action, Adventure, RPG, Strategy, etc.
+- **Plataformas**: PC, PlayStation, Xbox, Nintendo, Mobile
+- **Año de lanzamiento**: Rango de años personalizable
+- **Rating**: Filtro por puntuación mínima
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔧 Scripts Disponibles
 
-### `npm run build` fails to minify
+```bash
+# Desarrollo
+npm start                 # Ejecutar en modo desarrollo
+npm test                  # Ejecutar tests
+npm run build            # Crear build de producción
+npm run eject            # Exponer configuración (irreversible)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Deployment
+npm run deploy           # Deploy a GitHub Pages (si está configurado)
+```
+
+
+¿Encontraste un bug? Por favor, crea un issue con:
+- **Descripción** clara del problema
+- **Pasos** para reproducir el bug
+- **Comportamiento esperado** vs actual
+- **Screenshots** si es aplicable
+- **Información del navegador** y dispositivo
+
+
+
+⭐ **¡Si te gusta el proyecto, dale una estrella!** ⭐
+
+**CyberGames** - *Conectando gamers con su próxima aventura digital*
